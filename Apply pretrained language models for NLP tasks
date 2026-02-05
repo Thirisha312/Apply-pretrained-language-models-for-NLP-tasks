@@ -1,0 +1,39 @@
+# =================================================
+# Applying Pretrained Language Model for NLP Task
+# Task: Text Classification (Sentiment Analysis)
+# =================================================
+
+# Install required libraries (run once)
+!pip install transformers torch
+
+from transformers import pipeline
+
+# -----------------------------------------------
+# Load pretrained sentiment analysis model
+# -----------------------------------------------
+classifier = pipeline(
+    task="sentiment-analysis",
+    model="distilbert-base-uncased-finetuned-sst-2-english"
+)
+
+# -----------------------------------------------
+# Input text(s)
+# -----------------------------------------------
+texts = [
+    "This healthcare application is extremely useful and easy to use.",
+    "The system is slow and the user experience is very bad."
+]
+
+# -----------------------------------------------
+# Apply pretrained language model
+# -----------------------------------------------
+results = classifier(texts)
+
+# -----------------------------------------------
+# Print results
+# -----------------------------------------------
+for text, result in zip(texts, results):
+    print("Text:", text)
+    print("Predicted Label:", result["label"])
+    print("Confidence Score:", result["score"])
+    print("-" * 50)
